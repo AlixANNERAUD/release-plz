@@ -1,6 +1,8 @@
 use cargo_metadata::camino::Utf8PathBuf;
 use next_version::VersionUpdater;
 
+use super::Replacement;
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[must_use]
 pub struct UpdateConfig {
@@ -42,6 +44,8 @@ pub struct PackageUpdateConfig {
     /// Include the changelogs of these packages in the changelog of the current package.
     pub changelog_include: Vec<String>,
     pub version_group: Option<String>,
+    /// Edits applied to files when the version of the package changes.
+    pub replacements: Vec<Replacement>,
 }
 
 impl From<UpdateConfig> for PackageUpdateConfig {
@@ -50,6 +54,7 @@ impl From<UpdateConfig> for PackageUpdateConfig {
             generic: config,
             changelog_include: vec![],
             version_group: None,
+            replacements: vec![],
         }
     }
 }

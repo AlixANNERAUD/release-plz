@@ -4,6 +4,7 @@ use crate::Remote;
 
 pub const PACKAGE_VAR: &str = "package";
 pub const VERSION_VAR: &str = "version";
+pub const PREVIOUS_VERSION_VAR: &str = "previous_version";
 pub const CHANGELOG_VAR: &str = "changelog";
 pub const REMOTE_VAR: &str = "remote";
 pub const RELEASES_VAR: &str = "releases";
